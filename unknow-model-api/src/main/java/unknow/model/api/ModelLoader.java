@@ -65,7 +65,10 @@ public abstract class ModelLoader {
 	 * @return the loaded type
 	 */
 	public TypeModel get(String cl, List<TypeParamModel> parameters) {
-		String key = cl + "#" + parameters;
+		StringBuilder sb=new StringBuilder(cl);
+		for(TypeParamModel t: parameters)
+			sb.append('#').append(t.genericName());
+		String key = sb.toString();
 		TypeModel t = cache.get(key);
 		if (t != null)
 			return t;

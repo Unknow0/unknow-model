@@ -20,8 +20,8 @@ import unknow.model.api.TypeParamModel;
 import unknow.model.api.impl.AbstractClassModel;
 
 public class AsmClass extends AbstractClassModel implements ClassModel, AsmAccess {
-	private final ClassNode clazz;
-	private final AsmSignatureReader sig;
+	protected final ClassNode clazz;
+	protected final AsmSignatureReader sig;
 
 	public AsmClass(ModelLoader loader, PackageModel parent, ClassNode clazz, TypeModel[] paramsClass) {
 		super(loader, parent, clazz.name.replace('/', '.'), paramsClass);

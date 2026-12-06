@@ -46,6 +46,8 @@ public class AsmModelLoader extends ModelLoader {
 			new ClassReader(is).accept(node, ClassReader.SKIP_CODE | ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES);
 			if ((node.access & Opcodes.ACC_ANNOTATION) != 0)
 				return new AsmAnnotationDecl(loader, parent, node);
+			if ((node.access & Opcodes.ACC_ENUM) != 0)
+				return new AsmEnum(loader, parent, node, params);
 
 			return new AsmClass(loader, parent, node, params);
 		} catch (IOException e) {

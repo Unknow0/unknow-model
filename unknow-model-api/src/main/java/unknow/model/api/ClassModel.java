@@ -8,7 +8,6 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
-import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
 import org.slf4j.Logger;
@@ -44,13 +43,13 @@ public interface ClassModel extends TypeModel, WithMod {
 	 * @param params the constructor params
 	 * @return a constructors
 	 */
-	default Optional<MethodModel> constructors(TypeModel... params) {
+	default Optional<MethodModel> constructor(TypeModel... params) {
 		return constructors().stream().filter(m -> {
 			if (m.parameters().size() != params.length)
 				return false;
 			int i = 0;
 			for (ParamModel p : m.parameters()) {
-				if (!p.type().equals(params[i++]))
+				if (!p.type().name().equals(params[i++].name()))
 					return false;
 			}
 			return true;
@@ -92,7 +91,7 @@ public interface ClassModel extends TypeModel, WithMod {
 				return false;
 			int i = 0;
 			for (ParamModel p : m.parameters()) {
-				if (!p.type().equals(params[i++]))
+				if (!p.type().name().equals(params[i++].name()))
 					return false;
 			}
 			return true;
@@ -105,21 +104,9 @@ public interface ClassModel extends TypeModel, WithMod {
 	 * @return the method
 	 */
 	default Optional<MethodModel> findMethod(String name, TypeModel... params) {
-		Predicate<MethodModel> f = m -> {
-			if (!name.equals(m.name()))
-				return false;
-			if (m.parameters().size() != params.length)
-				return false;
-			int i = 0;
-			for (ParamModel p : m.parameters()) {
-				if (!p.type().equals(params[i++]))
-					return false;
-			}
-			return true;
-		};
 		ClassModel c = this;
 		do {
-			Optional<MethodModel> o = methods().stream().filter(f).findFirst();
+			Optional<MethodModel> o = c.method(name, params);
 			if (o.isPresent())
 				return o;
 			c = c.superType();
